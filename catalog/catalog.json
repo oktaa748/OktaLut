@@ -1,0 +1,32 @@
+[
+ {
+  "id": "senja",
+  "name": "Senja Hangat",
+  "desc": "Highlight keemasan, bayangan lembut. Untuk golden hour."
+ },
+ {
+  "id": "teal",
+  "name": "Teal Jingga",
+  "desc": "Bayangan teal, warna kulit hangat. Gaya sinema."
+ },
+ {
+  "id": "pudar",
+  "name": "Film Pudar",
+  "desc": "Hitam terangkat dan warna kalem seperti cetakan lama."
+ },
+ {
+  "id": "hutan",
+  "name": "Hijau Hutan",
+  "desc": "Hijau lebih dalam dan sejuk untuk alam."
+ },
+ {
+  "id": "malam",
+  "name": "Neon Malam",
+  "desc": "Biru dan magenta pekat untuk lampu kota."
+ },
+ {
+  "id": "hitam",
+  "name": "Hitam Putih Pekat",
+  "desc": "Monokrom dengan kontras tegas."
+ }
+]
