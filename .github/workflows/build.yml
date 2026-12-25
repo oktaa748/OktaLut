@@ -1,0 +1,36 @@
+name: Build APK
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ekstrak zip
+        run: |
+          if [ -f OktaLUT.zip ]; then
+            unzip -q OktaLUT.zip -d /tmp/isi
+            rm -rf /tmp/isi/OktaLUT/.github
+            cp -a /tmp/isi/OktaLUT/. .
+            rm OktaLUT.zip
+            git config user.name github-actions
+            git config user.email github-actions@github.com
+            git add -A
+            git commit -m "Ekstrak proyek"
+            git push
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.10.2'
+      - run: gradle assembleDebug
+      - name: Rilis APK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp app/build/outputs/apk/debug/app-debug.apk OktaLUT.apk
+          gh release create "v${{ github.run_number }}" OktaLUT.apk --title "Okta LUT ${{ github.run_number }}" --notes "APK siap pasang"
